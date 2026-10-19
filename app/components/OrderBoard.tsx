@@ -172,6 +172,8 @@ export default function OrderBoard({
           <div className="flex flex-col gap-1.5">
             <span className="cosmic-eyebrow">ORDER DECK · <span className="cosmic-num">{dateLabel(date)}</span></span>
             <h1 className="cosmic-title text-2xl sm:text-3xl">{title}</h1>
+            {/* BTS 倒數期間午餐首頁的標語（ARMY 來點餐囉） */}
+            {category === 'lunch' && <p className="bts-only bts-slogan">ARMY, LET&apos;S ORDER!</p>}
           </div>
           <Planet className="shrink-0" />
         </div>

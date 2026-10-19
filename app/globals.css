@@ -540,6 +540,10 @@ html[data-festival="bts"] .cosmic-table tbody tr { border-color: rgba(0, 0, 0, 0
           mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left / 51% 100% no-repeat,
                 radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right / 51% 100% no-repeat;
 }
+.bts-slogan {
+  margin-top: 4px; font-family: var(--font-poster), sans-serif; font-size: 22px; line-height: 1.1;
+  letter-spacing: 2px; color: #111;
+}
 .bts-ticket-d { font-family: var(--font-poster), sans-serif; font-size: 25px; line-height: 1; letter-spacing: 0.5px; }
 .bts-ticket-sub { font-family: var(--font-tech), sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; margin-top: 2px; }
 
@@ -562,7 +566,7 @@ html[data-festival="bts"] .bts-subtext { color: #333; }
 .bts-done-tape--1 { top: 22px; --r: -7deg; animation-delay: 0.1s; }
 .bts-done-tape--2 { top: 164px; --r: 5deg; animation-delay: 0.3s; }
 .bts-done-stamp {
-  position: absolute; left: 50%; top: 50%; width: 236px; margin: -36px 0 0 -118px; color: #111;
+  position: absolute; left: 50%; top: 50%; width: 236px; margin: -37px 0 0 -118px; color: #000;
   animation: bts-stamp 0.32s cubic-bezier(.55, 0, .8, .35) 0.75s both;
 }
 .bts-done-circles { display: block; width: 100%; height: auto; }
@@ -574,9 +578,9 @@ html[data-festival="bts"] .bts-subtext { color: #333; }
   0% { opacity: 0; transform: translateX(-50%) rotate(var(--r)) scale(1.4); }
   100% { opacity: 1; transform: translateX(-50%) rotate(var(--r)) scale(1); } }
 @keyframes bts-stamp {
-  0% { opacity: 0; transform: rotate(-8deg) scale(2.8); }
+  0% { opacity: 0; transform: rotate(-4deg) scale(2.8); }
   70% { opacity: 1; }
-  100% { opacity: 1; transform: rotate(-8deg) scale(1); } }
+  100% { opacity: 1; transform: rotate(-4deg) scale(1); } }
 @keyframes bts-thud {
   0% { transform: translate(0, 0); } 25% { transform: translate(-3px, 4px); }
   50% { transform: translate(3px, -2px); } 75% { transform: translate(-1px, 1px); } 100% { transform: none; } }

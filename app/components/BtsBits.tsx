@@ -54,43 +54,34 @@ export function BtsTicket({ className = '' }: { className?: string }) {
   )
 }
 
-// 巡演三圈圖（用程式重畫的印章版），白色部分是挖空的，蓋在任何底色上都成立
+// 巡演三圈圖，照官網原圖的比例重畫（半徑 98、圓心間距 210.5）；白色部分是挖空的，蓋在任何底色上都成立
 export function BtsCircles({ className = '' }: { className?: string }) {
-  // 單一圓的座標：半徑 48、圓心 (0,0)；兩條橫帶一條從左邊切進、一條從右邊切進
+  // 單一圓的座標：圓心 (0,0)。上橫帶右上角、下橫帶左下角是大弧線收邊（量原圖的弧線得到的圓心與半徑）
   const bands = (
     <>
-      <rect x="-60" y="-18" width="88" height="11" rx="5.5" />
-      <rect x="-28" y="7" width="88" height="11" rx="5.5" />
+      <path d="M-110 -47.5H41A107 107 0 0 1 107.3 -25H-110Z" />
+      <path d="M110 47H-42.4A103 103 0 0 1 -105.8 25H110Z" />
     </>
   )
   return (
-    <svg className={className} viewBox="0 0 330 100" aria-hidden>
+    <svg className={className} viewBox="0 0 617.5 196" aria-hidden>
       <defs>
         <mask id="bts-circles-cut">
-          <rect width="330" height="100" fill="#fff" />
+          <rect width="617.5" height="196" fill="#fff" />
           <g fill="#000">
-            <circle cx="50" cy="50" r="11" />
-            <g transform="translate(165 50)">{bands}</g>
-            <g transform="translate(280 50)">
+            <circle cx="98" cy="98" r="25" />
+            <g transform="translate(308.75 98)">{bands}</g>
+            <g transform="translate(519.5 98)">
               {bands}
-              <rect x="4" y="-8" width="11" height="16" />
+              <rect x="-7" y="-26" width="14" height="52" />
             </g>
           </g>
         </mask>
-        {/* 印章的斑駁感：用雜訊挖掉一些小點，邊緣稍微抖一下 */}
-        <filter id="bts-ink" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise" />
-          <feColorMatrix in="noise" type="matrix" result="speck"
-            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -10.4" />
-          <feComposite in="SourceGraphic" in2="speck" operator="out" result="inked" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="2" result="warp" />
-          <feDisplacementMap in="inked" in2="warp" scale="2.5" />
-        </filter>
       </defs>
-      <g mask="url(#bts-circles-cut)" filter="url(#bts-ink)" fill="currentColor">
-        <circle cx="50" cy="50" r="48" />
-        <circle cx="165" cy="50" r="48" />
-        <circle cx="280" cy="50" r="48" />
+      <g mask="url(#bts-circles-cut)" fill="currentColor">
+        <circle cx="98" cy="98" r="98" />
+        <circle cx="308.75" cy="98" r="98" />
+        <circle cx="519.5" cy="98" r="98" />
       </g>
     </svg>
   )
