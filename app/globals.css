@@ -390,3 +390,183 @@ body { font-family: var(--font-body), "Noto Sans TC", -apple-system, "Segoe UI",
 @media (prefers-reduced-motion: reduce) {
   .done-nebula, .done-flash, .done-streak, .done-title-char { animation: none; }
 }
+
+/* =========================================================
+   雙十一主題（11/1~11/11 自動套用，見 lib/festival.ts）
+   <html data-festival="d11"> 時整站換成紅底金橘的購物節配色；
+   結構沿用星際介面，只覆寫顏色 token 與少數裝飾。
+   ========================================================= */
+
+/* 兩套裝飾都有輸出，用這兩個 class 決定顯示哪一套 */
+html:not([data-festival="d11"]) .d11-only { display: none !important; }
+html[data-festival="d11"] .cosmic-only { display: none !important; }
+
+/* ---------- Tokens（蓋過每頁的 data-theme，雙十一期間全站同一套色） ---------- */
+html[data-festival="d11"],
+html[data-festival="d11"] [data-theme] {
+  --space-bg: #3d0710;
+  --panel: rgba(118, 16, 30, 0.62);
+  --panel-deep: rgba(46, 4, 12, 0.66);
+  --line: rgba(255, 206, 150, 0.2);
+  --line-strong: rgba(255, 206, 150, 0.32);
+  --text: #fff3e8;
+  --text-strong: #ffffff;
+  --text-muted: #f6cdb8;
+  --text-dim: #ecbba6;
+  --text-faint: #c9907f;
+  --on-accent: #5a0a10;
+  --accent: #ffcf5c;
+  --accent-2: #ff8a3d;
+  --accent-rgb: 255, 207, 92;
+  --b1: #fff1c9; --b2: #ffd86b; --b3: #ffae4d; --b4: #ff6b4a; --b5: #d6243a;
+}
+html[data-festival="d11"] .cosmic-sky {
+  --color-gray-300: #b07a70;
+  --color-red-300: #ffb3a8;
+  --color-red-400: #ffa595;
+  --color-red-500: #ff9580;
+  --color-red-600: #ff8a70;
+  --color-green-600: #8ff0b8;
+  --color-blue-500: #ffd9a8;
+  /* 背景：暗紅漸層＋金色、粉紅、橘色的小彩點（取代星空） */
+  background-image:
+    radial-gradient(3px 3px at 23px 41px, rgba(255, 216, 107, 0.55), transparent),
+    radial-gradient(2px 5px at 131px 87px, rgba(255, 158, 199, 0.45), transparent),
+    radial-gradient(4px 2px at 77px 163px, rgba(255, 138, 61, 0.5), transparent),
+    radial-gradient(2px 2px at 181px 17px, rgba(255, 241, 201, 0.6), transparent),
+    radial-gradient(3px 2px at 9px 121px, rgba(255, 216, 107, 0.4), transparent),
+    radial-gradient(2px 4px at 157px 191px, rgba(255, 77, 94, 0.55), transparent),
+    linear-gradient(180deg, #6a0c18 0%, #4a0812 40%, #2e050b 100%);
+  background-size: 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 100% 100%;
+}
+html[data-festival="d11"] .nebula--a {
+  background: radial-gradient(circle, rgba(255, 207, 92, 0.3) 0%, rgba(255, 90, 60, 0.16) 45%, transparent 70%);
+}
+html[data-festival="d11"] .nebula--b {
+  background: radial-gradient(circle, rgba(255, 77, 94, 0.22) 0%, transparent 70%);
+}
+html[data-festival="d11"] .cosmic-sky option { background: #4a0812; }
+
+/* ---------- 導覽列與橫幅 ---------- */
+html[data-festival="d11"] .cosmic-nav { background: rgba(58, 6, 14, 0.82); }
+html[data-festival="d11"] .cosmic-navlink,
+html[data-festival="d11"] .cosmic-tab { color: #f9d9c6; }
+html[data-festival="d11"] .cosmic-navlink:hover,
+html[data-festival="d11"] .cosmic-tab:hover { color: #fff; }
+html[data-festival="d11"] .cosmic-navlink[aria-current="page"],
+html[data-festival="d11"] .cosmic-tab--on { color: var(--on-accent); }
+.d11-brand-tag {
+  display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 6px;
+  background: linear-gradient(100deg, #ffd86b, #ff8a3d); color: #5a0a10;
+  font-size: 12px; font-weight: 800; letter-spacing: 1px; vertical-align: 2px;
+}
+.d11-ribbon {
+  position: relative; overflow: hidden;
+  background: linear-gradient(90deg, #d6243a, #ff5a3c 50%, #d6243a);
+  border-bottom: 1px solid rgba(255, 216, 107, 0.5);
+  box-shadow: 0 4px 18px rgba(214, 36, 58, 0.35);
+}
+/* 一道金光從左掃到右 */
+.d11-ribbon::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 241, 201, 0.35), transparent);
+  animation: d11-shine 4.5s ease-in-out infinite;
+}
+.d11-ribbon-title { color: #fff1c9; font-weight: 900; letter-spacing: 3px; text-shadow: 0 1px 0 rgba(90, 10, 16, 0.5); }
+.d11-ribbon-sub { color: #fff; font-weight: 500; }
+.d11-countdown-num { color: #ffe08a; font-weight: 700; font-size: 16px; padding: 0 2px; }
+
+/* ---------- 卡片、按鈕 ---------- */
+html[data-festival="d11"] .glass-card {
+  box-shadow: 0 0 0 1px rgba(255, 241, 201, 0.05) inset, 0 12px 40px rgba(30, 0, 6, 0.5);
+}
+/* 主卡片頂端加一條金色緞帶，有一點「優惠券」的感覺 */
+html[data-festival="d11"] .glass-card--accent {
+  border-color: rgba(255, 207, 92, 0.42);
+  background-image: linear-gradient(90deg, #ffd86b, #ff8a3d, #ff4d5e);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+html[data-festival="d11"] .cosmic-btn-primary {
+  position: relative; overflow: hidden;
+  box-shadow: 0 0 22px rgba(255, 138, 61, 0.5);
+}
+html[data-festival="d11"] .cosmic-btn-primary:not(:disabled)::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: d11-shine 3.2s ease-in-out infinite;
+}
+
+/* ---------- 購物袋（取代標題旁的行星，佔一樣的空間） ---------- */
+.d11-bag {
+  width: calc(56px * 1.7); height: 56px; display: flex; align-items: center; justify-content: center;
+  filter: drop-shadow(0 0 14px rgba(255, 138, 61, 0.55));
+  animation: d11-bob 2.8s ease-in-out infinite;
+}
+.d11-bag svg { width: 56px; height: 56px; }
+
+@keyframes d11-shine { 0%, 55% { transform: translateX(0); } 100% { transform: translateX(560%); } }
+@keyframes d11-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-5px) rotate(4deg); } }
+
+/* ---------- 雙十一送出動畫 ----------
+   0.1s 購物車帶速度線衝進來 → 0.68s 煞車回彈 → 0.7s 金光＋彩帶炸開
+   → 0.9s「11.11」印章蓋下 → 1.1s 打勾 → 1.45s 標題逐字跳出（沿用 done-title-char）。 */
+html[data-festival="d11"] .done-overlay { background: rgba(40, 3, 9, 0.88); }
+html[data-festival="d11"] .d11-subtext { color: #f6cdb8; }
+.d11-glow {
+  position: absolute; left: 50%; top: 50%; width: 620px; height: 620px; margin: -310px 0 0 -310px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 207, 92, 0.38) 0%, rgba(255, 77, 94, 0.18) 40%, transparent 68%);
+  animation: cosmic-nebula-up 1.1s ease-out 0.65s both;
+}
+.d11-cart-run {
+  position: absolute; left: 50%; top: 50%; width: 150px; height: 118px; margin: -48px 0 0 -75px;
+  animation: d11-cart-in 0.6s cubic-bezier(.3,.7,.4,1) 0.1s both, d11-cart-brake 0.45s ease-out 0.7s both;
+}
+.d11-cart { display: block; overflow: visible; filter: drop-shadow(0 0 18px rgba(255, 138, 61, 0.6)); }
+.d11-speedlines { position: absolute; right: 100%; top: 34px; width: 90px; height: 50px;
+  animation: d11-lines-out 0.3s ease-out 0.62s both; }
+.d11-speedlines i { position: absolute; right: 6px; height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg, transparent, #ffe7a8); }
+.d11-speedlines i:nth-child(1) { top: 0; width: 70px; }
+.d11-speedlines i:nth-child(2) { top: 20px; width: 90px; }
+.d11-speedlines i:nth-child(3) { top: 40px; width: 55px; }
+.d11-check-badge {
+  position: absolute; right: -6px; top: 22px; width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff1c9; box-shadow: 0 0 16px rgba(255, 216, 107, 0.9);
+  animation: cosmic-planet-pop 0.5s cubic-bezier(.2,.9,.3,1.3) 1.1s both;
+}
+.d11-check-badge .done-check { animation-delay: 1.3s; }
+.d11-stamp {
+  position: absolute; left: 50%; top: 4px; transform: translateX(-50%) rotate(-10deg);
+  padding: 2px 14px; border: 3px solid #ffd86b; border-radius: 10px;
+  color: #ffd86b; font-size: 30px; font-weight: 700; letter-spacing: 2px; white-space: nowrap;
+  text-shadow: 0 0 12px rgba(255, 216, 107, 0.7); box-shadow: 0 0 14px rgba(255, 216, 107, 0.4);
+  animation: d11-stamp 0.4s cubic-bezier(.3,1.4,.5,1) 0.9s both;
+}
+.d11-confetti {
+  position: absolute; left: 50%; top: 58%; border-radius: 2px; opacity: 0;
+  animation: d11-confetti 1.5s cubic-bezier(.2,.7,.4,1) calc(0.7s + var(--d)) both;
+}
+@keyframes d11-cart-in {
+  0% { transform: translateX(-330px) skewX(-14deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateX(0) skewX(-10deg); opacity: 1; } }
+@keyframes d11-cart-brake {
+  0% { transform: skewX(-10deg); }
+  45% { transform: translateX(8px) skewX(8deg) rotate(3deg); }
+  100% { transform: none; } }
+@keyframes d11-lines-out { to { opacity: 0; transform: translateX(-30px); } }
+@keyframes d11-stamp {
+  0% { opacity: 0; transform: translateX(-50%) rotate(-24deg) scale(2.6); }
+  100% { opacity: 1; transform: translateX(-50%) rotate(-10deg) scale(1); } }
+@keyframes d11-confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(.4); }
+  40% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(calc(var(--rot) * .5)) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 140px)) rotate(var(--rot)) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .d11-ribbon::after, .d11-bag, .d11-glow, .d11-cart-run, .d11-speedlines, .d11-check-badge,
+  .d11-stamp, .d11-confetti, html[data-festival="d11"] .cosmic-btn-primary::after { animation: none; }
+  .d11-confetti, .d11-speedlines { display: none; }
+}

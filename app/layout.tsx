@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Noto_Sans_TC, Chakra_Petch } from 'next/font/google'
 import './globals.css'
 import CosmicShell from './components/CosmicShell'
+import { FESTIVAL_INIT_SCRIPT } from '@/lib/festival'
 
 // 中文內文（variable font，不需指定字重）；Google 沒有中文 subset 可預載，所以關掉 preload
 const notoSansTC = Noto_Sans_TC({ subsets: ['latin'], variable: '--font-body', preload: false })
@@ -15,7 +16,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-TW" className={`${notoSansTC.variable} ${chakraPetch.variable}`}>
+    // suppressHydrationWarning：data-festival 由下面的 script 在瀏覽器端加上，和伺服器輸出的 HTML 本來就不同
+    <html lang="zh-TW" className={`${notoSansTC.variable} ${chakraPetch.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: FESTIVAL_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-screen">
         <CosmicShell>{children}</CosmicShell>
       </body>
