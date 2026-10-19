@@ -1,30 +1,52 @@
 // 節慶主題：照台灣日期自動切換，期間外一律回到星際介面
-// 改檔期只要改這裡的月日（含頭尾兩天）
+// 目前檔期：BTS WORLD TOUR 高雄場倒數（今天起到最後一場 11/22，11/23 自動換回星際）
 
-export type Festival = 'none' | 'd11'
+export type Festival = 'none' | 'bts'
 
-export const D11_MONTH = 11
-export const D11_START_DAY = 1
-export const D11_END_DAY = 11
+// 主題顯示期間（含頭尾兩天）
+export const BTS_START = '2026-10-19'
+export const BTS_END = '2026-11-22'
+
+// 三場演出日
+export const BTS_SHOWS = [
+  { date: '2026-11-19', label: 'DAY 1' },
+  { date: '2026-11-21', label: 'DAY 2' },
+  { date: '2026-11-22', label: 'DAY 3' },
+]
+
+const ymd = (s: string) => Number(s.split('-').join(''))
 
 // 在 <head> 同步執行、畫面出來前就設好 <html data-festival>，避免先閃一下星際介面。
-// 預覽用：網址加 ?theme=d11 強制雙十一，?theme=cosmic 強制星際（只影響當次開啟）。
+// 預覽用：網址加 ?theme=bts 強制套用，?theme=cosmic 強制星際（只影響當次開啟）。
 export const FESTIVAL_INIT_SCRIPT = `(function(){try{
 var q=new URLSearchParams(location.search).get('theme');
 var t=new Date(Date.now()+8*3600e3);
-var on=t.getUTCMonth()+1===${D11_MONTH}&&t.getUTCDate()>=${D11_START_DAY}&&t.getUTCDate()<=${D11_END_DAY};
-if(q==='d11')on=true;if(q==='cosmic')on=false;
-if(on)document.documentElement.setAttribute('data-festival','d11');
+var d=t.getUTCFullYear()*10000+(t.getUTCMonth()+1)*100+t.getUTCDate();
+var on=d>=${ymd(BTS_START)}&&d<=${ymd(BTS_END)};
+if(q==='bts')on=true;if(q==='cosmic')on=false;
+if(on)document.documentElement.setAttribute('data-festival','bts');
 }catch(e){}})();`
 
 // 只能在瀏覽器端呼叫（overlay 這類送出後才出現的元件）
 export const currentFestival = (): Festival =>
-  typeof document !== 'undefined' && document.documentElement.dataset.festival === 'd11' ? 'd11' : 'none'
+  typeof document !== 'undefined' && document.documentElement.dataset.festival === 'bts' ? 'bts' : 'none'
 
-// 距離 11/11 還有幾天（台灣日期），0 = 就是今天
-export const daysToD11 = () => {
+// 台灣今天的日期（UTC 零點的毫秒數，只拿來算差幾天）
+const taiwanToday = () => {
   const t = new Date(Date.now() + 8 * 3600e3)
-  const today = Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate())
-  const target = Date.UTC(t.getUTCFullYear(), D11_MONTH - 1, D11_END_DAY)
-  return Math.round((target - today) / 86400e3)
+  return Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate())
+}
+const dayMs = (s: string) => {
+  const [y, m, d] = s.split('-').map(Number)
+  return Date.UTC(y, m - 1, d)
+}
+
+// 下一場還有幾天：days = 0 表示今天就是演出日；全部演完回傳 null
+export const btsCountdown = (): { days: number; label: string; date: string } | null => {
+  const today = taiwanToday()
+  for (const s of BTS_SHOWS) {
+    const days = Math.round((dayMs(s.date) - today) / 86400e3)
+    if (days >= 0) return { days, label: s.label, date: s.date }
+  }
+  return null
 }

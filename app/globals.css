@@ -392,181 +392,199 @@ body { font-family: var(--font-body), "Noto Sans TC", -apple-system, "Segoe UI",
 }
 
 /* =========================================================
-   雙十一主題（11/1~11/11 自動套用，見 lib/festival.ts）
-   <html data-festival="d11"> 時整站換成紅底金橘的購物節配色；
-   結構沿用星際介面，只覆寫顏色 token 與少數裝飾。
+   BTS 倒數主題（2026-10-19 ~ 11/22，見 lib/festival.ts）
+   <html data-festival="bts"> 時整站換成「皺褶白紙＋紅膠帶＋黑色粗體」的海報風。
+   結構沿用星際介面，只覆寫顏色 token 與少數裝飾；淺色底所以灰階要轉回正常方向。
    ========================================================= */
 
 /* 兩套裝飾都有輸出，用這兩個 class 決定顯示哪一套 */
-html:not([data-festival="d11"]) .d11-only { display: none !important; }
-html[data-festival="d11"] .cosmic-only { display: none !important; }
+html:not([data-festival="bts"]) .bts-only { display: none !important; }
+html[data-festival="bts"] .cosmic-only { display: none !important; }
 
-/* ---------- Tokens（蓋過每頁的 data-theme，雙十一期間全站同一套色） ---------- */
-html[data-festival="d11"],
-html[data-festival="d11"] [data-theme] {
-  --space-bg: #3d0710;
-  --panel: rgba(118, 16, 30, 0.62);
-  --panel-deep: rgba(46, 4, 12, 0.66);
-  --line: rgba(255, 206, 150, 0.2);
-  --line-strong: rgba(255, 206, 150, 0.32);
-  --text: #fff3e8;
-  --text-strong: #ffffff;
-  --text-muted: #f6cdb8;
-  --text-dim: #ecbba6;
-  --text-faint: #c9907f;
-  --on-accent: #5a0a10;
-  --accent: #ffcf5c;
-  --accent-2: #ff8a3d;
-  --accent-rgb: 255, 207, 92;
-  --b1: #fff1c9; --b2: #ffd86b; --b3: #ffae4d; --b4: #ff6b4a; --b5: #d6243a;
+/* ---------- Tokens（蓋過每頁的 data-theme，倒數期間全站同一套色） ---------- */
+html[data-festival="bts"],
+html[data-festival="bts"] [data-theme] {
+  --space-bg: #f3f1ed;
+  --panel: rgba(255, 255, 255, 0.86);
+  --panel-deep: #ffffff;
+  --line: rgba(0, 0, 0, 0.12);
+  --line-strong: rgba(0, 0, 0, 0.28);
+  --text: #1a1a1a;
+  --text-strong: #000000;
+  --text-muted: #4d4d4d;
+  --text-dim: #5c5c5c;
+  --text-faint: #8a8a8a;
+  --on-accent: #111111;
+  --accent: #ff1f45;
+  --accent-2: #ff1f45;
+  --accent-rgb: 255, 31, 69;
+  --tape: #ff1f45;
 }
-html[data-festival="d11"] .cosmic-sky {
-  --color-gray-300: #b07a70;
-  --color-red-300: #ffb3a8;
-  --color-red-400: #ffa595;
-  --color-red-500: #ff9580;
-  --color-red-600: #ff8a70;
-  --color-green-600: #8ff0b8;
-  --color-blue-500: #ffd9a8;
-  /* 背景：暗紅漸層＋金色、粉紅、橘色的小彩點（取代星空） */
-  background-image:
-    radial-gradient(3px 3px at 23px 41px, rgba(255, 216, 107, 0.55), transparent),
-    radial-gradient(2px 5px at 131px 87px, rgba(255, 158, 199, 0.45), transparent),
-    radial-gradient(4px 2px at 77px 163px, rgba(255, 138, 61, 0.5), transparent),
-    radial-gradient(2px 2px at 181px 17px, rgba(255, 241, 201, 0.6), transparent),
-    radial-gradient(3px 2px at 9px 121px, rgba(255, 216, 107, 0.4), transparent),
-    radial-gradient(2px 4px at 157px 191px, rgba(255, 77, 94, 0.55), transparent),
-    linear-gradient(180deg, #6a0c18 0%, #4a0812 40%, #2e050b 100%);
-  background-size: 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 100% 100%;
+html[data-festival="bts"] .cosmic-sky {
+  color-scheme: light;
+  --color-gray-50: #f7f6f4;
+  --color-gray-100: #efedea;
+  --color-gray-200: #e2dfdb;
+  --color-gray-300: #c4c0bb;
+  --color-gray-400: var(--text-faint);
+  --color-gray-500: var(--text-dim);
+  --color-gray-600: var(--text-muted);
+  --color-gray-700: #2b2b2b;
+  --color-gray-800: #111111;
+  --color-red-300: #e8576f;
+  --color-red-400: #e0304f;
+  --color-red-500: #d1002a;
+  --color-red-600: #b00023;
+  --color-green-600: #0f8a4a;
+  --color-blue-500: #1f5fbf;
+  background-image: none;
 }
-html[data-festival="d11"] .nebula--a {
-  background: radial-gradient(circle, rgba(255, 207, 92, 0.3) 0%, rgba(255, 90, 60, 0.16) 45%, transparent 70%);
+/* 皺褶紙紋：用 SVG 雜訊打光產生，鋪滿整個畫面、不跟著捲動 */
+html[data-festival="bts"] .cosmic-sky::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.55;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='225' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-size: 700px 700px;
 }
-html[data-festival="d11"] .nebula--b {
-  background: radial-gradient(circle, rgba(255, 77, 94, 0.22) 0%, transparent 70%);
+/* 右上角斜貼一條紅膠帶當裝飾（借用原本的星雲位置） */
+html[data-festival="bts"] .nebula--a {
+  top: 70px; right: -150px; width: 440px; height: 44px; border-radius: 0;
+  background: var(--tape); opacity: 0.9; transform: rotate(-30deg);
+  clip-path: polygon(0 10%, 2% 0, 98% 6%, 100% 0, 99% 50%, 100% 100%, 3% 92%, 0 100%, 1% 55%);
 }
-html[data-festival="d11"] .cosmic-sky option { background: #4a0812; }
+html[data-festival="bts"] .nebula--b { display: none; }
+html[data-festival="bts"] .cosmic-sky option { background: #fff; color: #111; }
+/* 頁面上寫死白字的標題、金額改成黑字（圖片放大的黑底遮罩除外） */
+html[data-festival="bts"] .cosmic-sky .text-white:not(.fixed *) { color: #111; }
+
+/* 紅膠帶：兩端不規則撕邊＋一點紋路 */
+.bts-tape {
+  display: inline-block; background-color: var(--tape, #ff1f45); color: #111;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 5px);
+  clip-path: polygon(0 8%, 2% 0, 50% 4%, 98% 0, 100% 10%, 99% 50%, 100% 92%, 97% 100%, 50% 95%, 2% 100%, 0 90%, 1% 50%);
+}
 
 /* ---------- 導覽列與橫幅 ---------- */
-html[data-festival="d11"] .cosmic-nav { background: rgba(58, 6, 14, 0.82); }
-html[data-festival="d11"] .cosmic-navlink,
-html[data-festival="d11"] .cosmic-tab { color: #f9d9c6; }
-html[data-festival="d11"] .cosmic-navlink:hover,
-html[data-festival="d11"] .cosmic-tab:hover { color: #fff; }
-html[data-festival="d11"] .cosmic-navlink[aria-current="page"],
-html[data-festival="d11"] .cosmic-tab--on { color: var(--on-accent); }
-.d11-brand-tag {
-  display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 6px;
-  background: linear-gradient(100deg, #ffd86b, #ff8a3d); color: #5a0a10;
-  font-size: 12px; font-weight: 800; letter-spacing: 1px; vertical-align: 2px;
+html[data-festival="bts"] .cosmic-nav {
+  background: rgba(255, 255, 255, 0.92); border-bottom: 2px solid #111;
 }
-.d11-ribbon {
-  position: relative; overflow: hidden;
-  background: linear-gradient(90deg, #d6243a, #ff5a3c 50%, #d6243a);
-  border-bottom: 1px solid rgba(255, 216, 107, 0.5);
-  box-shadow: 0 4px 18px rgba(214, 36, 58, 0.35);
+html[data-festival="bts"] .cosmic-brand { color: #111; font-weight: 900; }
+html[data-festival="bts"] .cosmic-navlink { color: #222; }
+html[data-festival="bts"] .cosmic-navlink:hover { color: #000; background: rgba(0, 0, 0, 0.06); }
+html[data-festival="bts"] .cosmic-navlink[aria-current="page"] {
+  background: var(--tape); color: #111; font-weight: 800; box-shadow: none; border-radius: 0;
+  clip-path: polygon(0 8%, 3% 0, 97% 6%, 100% 0, 99% 50%, 100% 100%, 3% 94%, 0 100%, 1% 50%);
 }
-/* 一道金光從左掃到右 */
-.d11-ribbon::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%;
-  background: linear-gradient(100deg, transparent, rgba(255, 241, 201, 0.35), transparent);
-  animation: d11-shine 4.5s ease-in-out infinite;
+.bts-brand-tag {
+  display: inline-block; margin-left: 6px; padding: 1px 7px; background: #111; color: #fff;
+  font-family: var(--font-poster), sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 1.5px; vertical-align: 2px;
 }
-.d11-ribbon-title { color: #fff1c9; font-weight: 900; letter-spacing: 3px; text-shadow: 0 1px 0 rgba(90, 10, 16, 0.5); }
-.d11-ribbon-sub { color: #fff; font-weight: 500; }
-.d11-countdown-num { color: #ffe08a; font-weight: 700; font-size: 16px; padding: 0 2px; }
+.bts-banner { background: #111; color: #fff; border-bottom: 2px solid #111; }
+.bts-banner-title { font-family: var(--font-poster), "Noto Sans TC", sans-serif; font-size: 16px; letter-spacing: 1.5px; }
+.bts-banner-d { font-family: var(--font-poster), sans-serif; font-size: 18px; padding: 0 12px; letter-spacing: 1px; }
 
-/* ---------- 卡片、按鈕 ---------- */
-html[data-festival="d11"] .glass-card {
-  box-shadow: 0 0 0 1px rgba(255, 241, 201, 0.05) inset, 0 12px 40px rgba(30, 0, 6, 0.5);
+/* ---------- 卡片、標題、按鈕、欄位 ---------- */
+html[data-festival="bts"] .glass-card {
+  border-radius: 10px; border-color: rgba(0, 0, 0, 0.14);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 10px 28px rgba(0, 0, 0, 0.08);
 }
-/* 主卡片頂端加一條金色緞帶，有一點「優惠券」的感覺 */
-html[data-festival="d11"] .glass-card--accent {
-  border-color: rgba(255, 207, 92, 0.42);
-  background-image: linear-gradient(90deg, #ffd86b, #ff8a3d, #ff4d5e);
-  background-size: 100% 4px; background-repeat: no-repeat;
+/* 主卡片左上角斜貼一小段紅膠帶，像海報被貼在牆上 */
+html[data-festival="bts"] .glass-card--accent { position: relative; border-color: rgba(0, 0, 0, 0.2); }
+html[data-festival="bts"] .glass-card--accent::before {
+  content: ""; position: absolute; top: -9px; left: -16px; width: 74px; height: 22px;
+  background: var(--tape); opacity: 0.92; transform: rotate(-32deg); pointer-events: none;
+  clip-path: polygon(0 10%, 4% 0, 96% 8%, 100% 0, 98% 50%, 100% 100%, 4% 90%, 0 100%, 2% 50%);
 }
-html[data-festival="d11"] .cosmic-btn-primary {
-  position: relative; overflow: hidden;
-  box-shadow: 0 0 22px rgba(255, 138, 61, 0.5);
+html[data-festival="bts"] h1.cosmic-title {
+  align-self: flex-start; width: fit-content; padding: 2px 14px 4px; color: #111;
+  background: var(--tape); transform: rotate(-1.5deg);
+  clip-path: polygon(0 8%, 2% 0, 50% 4%, 98% 0, 100% 10%, 99% 50%, 100% 92%, 97% 100%, 50% 95%, 2% 100%, 0 90%, 1% 50%);
 }
-html[data-festival="d11"] .cosmic-btn-primary:not(:disabled)::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-  animation: d11-shine 3.2s ease-in-out infinite;
+html[data-festival="bts"] .cosmic-eyebrow { color: #4d4d4d; }
+html[data-festival="bts"] .cosmic-tab { color: #222; background: #fff; border: 1.5px solid #111; }
+html[data-festival="bts"] .cosmic-tab:hover { background: #f1efec; color: #000; }
+html[data-festival="bts"] .cosmic-tab--on,
+html[data-festival="bts"] .cosmic-tab--on:hover { background: #111; color: #fff; box-shadow: none; }
+html[data-festival="bts"] .cosmic-btn-primary {
+  background: var(--tape); color: #111; box-shadow: 4px 4px 0 #111; border: 2px solid #111;
+  transition: transform .12s, box-shadow .12s;
 }
+html[data-festival="bts"] .cosmic-btn-primary:hover:not(:disabled) { filter: none; transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #111; }
+html[data-festival="bts"] .cosmic-btn-primary:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #111; }
+html[data-festival="bts"] .cosmic-btn-ghost { background: #fff; border: 1.5px solid #111; color: #111; }
+html[data-festival="bts"] .cosmic-btn-ghost:hover { background: #f1efec; }
+html[data-festival="bts"] .cosmic-btn-ok { border-color: rgba(15, 138, 74, 0.5); background: rgba(15, 138, 74, 0.08); color: #0f7a43; }
+html[data-festival="bts"] .cosmic-field { background: #fff; border-color: rgba(0, 0, 0, 0.3); }
+html[data-festival="bts"] .cosmic-field:focus { border-color: #111; box-shadow: 0 0 0 3px rgba(255, 31, 69, 0.25); }
+html[data-festival="bts"] .cosmic-file::file-selector-button { background: #fff; border-color: #111; color: #111; }
+html[data-festival="bts"] .cosmic-del { color: #d1002a; }
+html[data-festival="bts"] .cosmic-ok { color: #0f8a4a; }
+html[data-festival="bts"] .cosmic-err { color: #d1002a; }
+html[data-festival="bts"] .cosmic-memo { color: #1f5fbf; }
+html[data-festival="bts"] .cosmic-link { color: #d1002a; }
+html[data-festival="bts"] .cosmic-accent { color: #d1002a; }
+html[data-festival="bts"] .cat-lunch { color: #c2410c; }
+html[data-festival="bts"] .cat-drinks { color: #0e7490; }
+html[data-festival="bts"] .cat-celebration { color: #be185d; }
+html[data-festival="bts"] .cosmic-soft { border-color: rgba(255, 31, 69, 0.45); background: rgba(255, 31, 69, 0.06); }
+html[data-festival="bts"] .cosmic-chip--wait { border-color: rgba(194, 120, 3, 0.5); background: rgba(245, 184, 107, 0.2); color: #8a5300; }
+html[data-festival="bts"] .cosmic-avatar { color: #111; background: rgba(255, 31, 69, 0.14); border-color: rgba(255, 31, 69, 0.6); }
+html[data-festival="bts"] .cosmic-table tbody tr { border-color: rgba(0, 0, 0, 0.1); }
 
-/* ---------- 購物袋（取代標題旁的行星，佔一樣的空間） ---------- */
-.d11-bag {
-  width: calc(56px * 1.7); height: 56px; display: flex; align-items: center; justify-content: center;
-  filter: drop-shadow(0 0 14px rgba(255, 138, 61, 0.55));
-  animation: d11-bob 2.8s ease-in-out infinite;
+/* ---------- 倒數票根（取代標題旁的行星，佔一樣的空間） ---------- */
+.bts-ticket {
+  width: calc(56px * 1.7); height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--tape, #ff1f45); color: #111; transform: rotate(-5deg);
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left / 51% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left / 51% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right / 51% 100% no-repeat;
 }
-.d11-bag svg { width: 56px; height: 56px; }
+.bts-ticket-d { font-family: var(--font-poster), sans-serif; font-size: 25px; line-height: 1; letter-spacing: 0.5px; }
+.bts-ticket-sub { font-family: var(--font-tech), sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; margin-top: 2px; }
 
-@keyframes d11-shine { 0%, 55% { transform: translateX(0); } 100% { transform: translateX(560%); } }
-@keyframes d11-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-5px) rotate(4deg); } }
-
-/* ---------- 雙十一送出動畫 ----------
-   0.1s 購物車帶速度線衝進來 → 0.68s 煞車回彈 → 0.7s 金光＋彩帶炸開
-   → 0.9s「11.11」印章蓋下 → 1.1s 打勾 → 1.45s 標題逐字跳出（沿用 done-title-char）。 */
-html[data-festival="d11"] .done-overlay { background: rgba(40, 3, 9, 0.88); }
-html[data-festival="d11"] .d11-subtext { color: #f6cdb8; }
-.d11-glow {
-  position: absolute; left: 50%; top: 50%; width: 620px; height: 620px; margin: -310px 0 0 -310px;
-  border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(255, 207, 92, 0.38) 0%, rgba(255, 77, 94, 0.18) 40%, transparent 68%);
-  animation: cosmic-nebula-up 1.1s ease-out 0.65s both;
+/* ---------- 送出動畫：紅膠帶貼上 → 三圈印章蓋下 ----------
+   0.1s / 0.3s 兩條膠帶「啪」貼上 → 0.75s 印章從空中壓下 → 1.05s 畫面震一下＋噴墨點
+   → 1.45s 標題逐字跳出（沿用 done-title-char）。 */
+html[data-festival="bts"] .done-overlay { background: rgba(243, 241, 237, 0.95); }
+html[data-festival="bts"] .done-title-char { text-shadow: none; color: #111; animation-name: bts-pop; }
+@keyframes bts-pop {
+  0% { opacity: 0; transform: translateY(10px) scale(0.7); }
+  60% { opacity: 1; transform: translateY(0) scale(1.12); }
+  100% { opacity: 1; transform: none; } }
+html[data-festival="bts"] .bts-subtext { color: #333; }
+.bts-done-stage { animation: bts-thud 0.32s ease-out 1.05s both; }
+.bts-done-tape {
+  position: absolute; left: 50%; white-space: nowrap; padding: 4px 24px 6px;
+  font-family: var(--font-poster), sans-serif; font-size: 36px; line-height: 1.1; letter-spacing: 2px;
+  animation: bts-slap 0.26s cubic-bezier(.3, 1.5, .6, 1) both;
 }
-.d11-cart-run {
-  position: absolute; left: 50%; top: 50%; width: 150px; height: 118px; margin: -48px 0 0 -75px;
-  animation: d11-cart-in 0.6s cubic-bezier(.3,.7,.4,1) 0.1s both, d11-cart-brake 0.45s ease-out 0.7s both;
+.bts-done-tape--1 { top: 22px; --r: -7deg; animation-delay: 0.1s; }
+.bts-done-tape--2 { top: 164px; --r: 5deg; animation-delay: 0.3s; }
+.bts-done-stamp {
+  position: absolute; left: 50%; top: 50%; width: 236px; margin: -36px 0 0 -118px; color: #111;
+  animation: bts-stamp 0.32s cubic-bezier(.55, 0, .8, .35) 0.75s both;
 }
-.d11-cart { display: block; overflow: visible; filter: drop-shadow(0 0 18px rgba(255, 138, 61, 0.6)); }
-.d11-speedlines { position: absolute; right: 100%; top: 34px; width: 90px; height: 50px;
-  animation: d11-lines-out 0.3s ease-out 0.62s both; }
-.d11-speedlines i { position: absolute; right: 6px; height: 4px; border-radius: 4px;
-  background: linear-gradient(90deg, transparent, #ffe7a8); }
-.d11-speedlines i:nth-child(1) { top: 0; width: 70px; }
-.d11-speedlines i:nth-child(2) { top: 20px; width: 90px; }
-.d11-speedlines i:nth-child(3) { top: 40px; width: 55px; }
-.d11-check-badge {
-  position: absolute; right: -6px; top: 22px; width: 40px; height: 40px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  background: #fff1c9; box-shadow: 0 0 16px rgba(255, 216, 107, 0.9);
-  animation: cosmic-planet-pop 0.5s cubic-bezier(.2,.9,.3,1.3) 1.1s both;
+.bts-done-circles { display: block; width: 100%; height: auto; }
+.bts-done-ink {
+  position: absolute; left: 50%; top: 50%; border-radius: 50%; background: #111; opacity: 0;
+  animation: bts-ink 0.45s ease-out 1.05s both;
 }
-.d11-check-badge .done-check { animation-delay: 1.3s; }
-.d11-stamp {
-  position: absolute; left: 50%; top: 4px; transform: translateX(-50%) rotate(-10deg);
-  padding: 2px 14px; border: 3px solid #ffd86b; border-radius: 10px;
-  color: #ffd86b; font-size: 30px; font-weight: 700; letter-spacing: 2px; white-space: nowrap;
-  text-shadow: 0 0 12px rgba(255, 216, 107, 0.7); box-shadow: 0 0 14px rgba(255, 216, 107, 0.4);
-  animation: d11-stamp 0.4s cubic-bezier(.3,1.4,.5,1) 0.9s both;
-}
-.d11-confetti {
-  position: absolute; left: 50%; top: 58%; border-radius: 2px; opacity: 0;
-  animation: d11-confetti 1.5s cubic-bezier(.2,.7,.4,1) calc(0.7s + var(--d)) both;
-}
-@keyframes d11-cart-in {
-  0% { transform: translateX(-330px) skewX(-14deg); opacity: 0; }
-  20% { opacity: 1; }
-  100% { transform: translateX(0) skewX(-10deg); opacity: 1; } }
-@keyframes d11-cart-brake {
-  0% { transform: skewX(-10deg); }
-  45% { transform: translateX(8px) skewX(8deg) rotate(3deg); }
-  100% { transform: none; } }
-@keyframes d11-lines-out { to { opacity: 0; transform: translateX(-30px); } }
-@keyframes d11-stamp {
-  0% { opacity: 0; transform: translateX(-50%) rotate(-24deg) scale(2.6); }
-  100% { opacity: 1; transform: translateX(-50%) rotate(-10deg) scale(1); } }
-@keyframes d11-confetti {
-  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(.4); }
-  40% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(calc(var(--rot) * .5)) scale(1); }
-  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 140px)) rotate(var(--rot)) scale(1); } }
+@keyframes bts-slap {
+  0% { opacity: 0; transform: translateX(-50%) rotate(var(--r)) scale(1.4); }
+  100% { opacity: 1; transform: translateX(-50%) rotate(var(--r)) scale(1); } }
+@keyframes bts-stamp {
+  0% { opacity: 0; transform: rotate(-8deg) scale(2.8); }
+  70% { opacity: 1; }
+  100% { opacity: 1; transform: rotate(-8deg) scale(1); } }
+@keyframes bts-thud {
+  0% { transform: translate(0, 0); } 25% { transform: translate(-3px, 4px); }
+  50% { transform: translate(3px, -2px); } 75% { transform: translate(-1px, 1px); } 100% { transform: none; } }
+@keyframes bts-ink {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.3); }
+  100% { opacity: 0.85; transform: translate(var(--dx), var(--dy)) scale(1); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .d11-ribbon::after, .d11-bag, .d11-glow, .d11-cart-run, .d11-speedlines, .d11-check-badge,
-  .d11-stamp, .d11-confetti, html[data-festival="d11"] .cosmic-btn-primary::after { animation: none; }
-  .d11-confetti, .d11-speedlines { display: none; }
+  .bts-done-stage, .bts-done-tape, .bts-done-stamp, .bts-done-ink { animation: none; }
+  .bts-done-ink { display: none; }
 }

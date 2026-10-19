@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import Planet from './Planet'
-import { currentFestival } from '@/lib/festival'
+import { btsCountdown, currentFestival } from '@/lib/festival'
+import { BtsCircles, dLabel } from './BtsBits'
 
 // 八顆星屑飛散的終點（px）
 const SPARKS: [number, number][] = [[90, -40], [70, 60], [-80, 50], [-95, -30], [10, -100], [-20, 95], [110, 15], [-60, -85]]
@@ -20,24 +21,7 @@ const STREAKS = Array.from({ length: 44 }, (_, i) => ({
   w: `${rand(i, 5) > 0.7 ? 3 : rand(i, 5) > 0.3 ? 2 : 1}px`,
 }))
 
-// 雙十一彩帶：36 片從購物車炸開再飄落，顏色、大小、旋轉都固定錯落
-const CONFETTI_COLORS = ['#ffd86b', '#ff8a3d', '#ff4d5e', '#fff1c9', '#ff9ec7']
-const CONFETTI = Array.from({ length: 36 }, (_, i) => {
-  const a = (i / 36) * Math.PI * 2 + rand(i, 6) * 0.4
-  const dist = 90 + rand(i, 7) * 150
-  return {
-    dx: `${Math.round(Math.cos(a) * dist)}px`,
-    dy: `${Math.round(Math.sin(a) * dist * 0.8 - 40)}px`,
-    rot: `${Math.round(rand(i, 8) * 720 - 360)}deg`,
-    d: `${Math.round(rand(i, 9) * 160)}ms`,
-    w: `${rand(i, 10) > 0.5 ? 10 : 6}px`,
-    h: `${rand(i, 11) > 0.5 ? 6 : 12}px`,
-    c: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
-  }
-})
-
 const TITLE = '點餐完成'
-const D11_TITLE = '下單成功'
 
 // 金額從 $0 跳到實際金額的時間點，要跟 globals.css 的 done-rise-2（1.7s 出現）對齊
 const COUNT_START_MS = 1750
@@ -46,44 +30,31 @@ const COUNT_DURATION_MS = 450
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// 雙十一版舞台（約 2 秒）：購物車帶著速度線衝進來 → 煞車彈一下 → 金光＋彩帶炸開
-// → 「11.11」印章蓋下 → 車上打勾。時間軸寫在 globals.css 的 d11-*。
-function D11Stage() {
+// 墨點：印章蓋下去時往外噴的小黑點
+const INK_DOTS = Array.from({ length: 14 }, (_, i) => {
+  const a = (i / 14) * Math.PI * 2 + rand(i, 6) * 0.5
+  const dist = 120 + rand(i, 7) * 50
+  return {
+    dx: `${Math.round(Math.cos(a) * dist)}px`,
+    dy: `${Math.round(Math.sin(a) * dist * 0.6)}px`,
+    s: `${Math.round(3 + rand(i, 8) * 6)}px`,
+  }
+})
+
+// BTS 倒數版舞台（約 2 秒）：兩條紅膠帶「啪」地貼上 → 三圈印章從上方重重蓋下（畫面震一下、噴墨點）
+// → 標題逐字跳出。時間軸寫在 globals.css 的 bts-done-*。
+function BtsStage() {
   return (
-    <div className="done-stage">
-      <div className="d11-glow" />
-      {CONFETTI.map((c, i) => (
-        <div key={i} className="d11-confetti"
-          style={{ '--dx': c.dx, '--dy': c.dy, '--rot': c.rot, '--d': c.d, width: c.w, height: c.h, background: c.c } as React.CSSProperties} />
+    <div className="done-stage bts-done-stage">
+      <div className="bts-tape bts-done-tape bts-done-tape--1">ORDER</div>
+      <div className="bts-tape bts-done-tape bts-done-tape--2">COMPLETE</div>
+      {INK_DOTS.map((d, i) => (
+        <div key={i} className="bts-done-ink"
+          style={{ '--dx': d.dx, '--dy': d.dy, width: d.s, height: d.s } as React.CSSProperties} />
       ))}
-      <div className="d11-cart-run">
-        <div className="d11-speedlines"><i /><i /><i /></div>
-        <svg className="d11-cart" viewBox="0 0 132 104" width="150" height="118">
-          {/* 車上的便當和飲料 */}
-          <rect x="44" y="14" width="34" height="20" rx="4" fill="#ff4d5e" />
-          <rect x="44" y="20" width="34" height="4" fill="#ffd86b" />
-          <path d="M84 8h18l-3 26H87z" fill="#ff9ec7" />
-          <path d="M95 8l5-7" stroke="#fff1c9" strokeWidth="3" strokeLinecap="round" />
-          {/* 車身 */}
-          <path d="M6 16h14l12 52h70" fill="none" stroke="#ffe7a8" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M24 32h100l-10 34H33z" fill="url(#d11-cart-fill)" stroke="#ffe7a8" strokeWidth="3" strokeLinejoin="round" />
-          <circle cx="44" cy="86" r="9" fill="#2a0509" stroke="#ffe7a8" strokeWidth="4" />
-          <circle cx="94" cy="86" r="9" fill="#2a0509" stroke="#ffe7a8" strokeWidth="4" />
-          <defs>
-            <linearGradient id="d11-cart-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#ffd86b" />
-              <stop offset="1" stopColor="#ff8a3d" />
-            </linearGradient>
-          </defs>
-        </svg>
-        <div className="d11-check-badge">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a0d12"
-            strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
-            <path className="done-check" d="M5 12.5l4.5 4.5L19 7.5" />
-          </svg>
-        </div>
+      <div className="bts-done-stamp">
+        <BtsCircles className="bts-done-circles" />
       </div>
-      <div className="d11-stamp cosmic-num">11.11</div>
     </div>
   )
 }
@@ -100,9 +71,9 @@ export default function OrderDoneOverlay({
   onClose: () => void
 }) {
   const [shownPrice, setShownPrice] = useState(() => (prefersReducedMotion() ? price : 0))
-  // overlay 只在送出成功後才出現（不會在伺服器端產生），可以直接讀 <html data-festival>
-  const [d11] = useState(() => currentFestival() === 'd11')
-  const title = d11 ? D11_TITLE : TITLE
+  // overlay 只在送出成功後才出現（不會在伺服器端產生），可以直接讀 <html data-festival> 和今天日期
+  const [bts] = useState(() => currentFestival() === 'bts')
+  const [cd] = useState(() => (bts ? btsCountdown() : null))
 
   useEffect(() => {
     if (prefersReducedMotion()) return
@@ -120,7 +91,7 @@ export default function OrderDoneOverlay({
   return (
     <div className="done-overlay px-4" role="dialog" aria-modal="true" aria-labelledby="order-done-title">
       <div className="flex flex-col items-center gap-5 text-center">
-        {d11 ? <D11Stage /> : (
+        {bts ? <BtsStage /> : (
         <div className="done-stage">
           <div className="done-nebula" />
           <div className="done-warp">
@@ -147,14 +118,18 @@ export default function OrderDoneOverlay({
         )}
 
         <div className="flex flex-col items-center gap-2">
-          <div className="done-rise-1 cosmic-eyebrow" style={{ color: 'var(--accent)' }}>{d11 ? '11.11 ORDER CONFIRMED' : 'ORDER LOCKED IN'}</div>
-          <h2 id="order-done-title" className="cosmic-title text-[28px] m-0" aria-label={title}>
-            {[...title].map((ch, i) => (
+          <div className="done-rise-1 cosmic-eyebrow" style={{ color: 'var(--accent)' }}>{bts ? 'BORAHAE · ORDER IN' : 'ORDER LOCKED IN'}</div>
+          <h2 id="order-done-title" className="cosmic-title text-[28px] m-0" aria-label={TITLE}>
+            {[...TITLE].map((ch, i) => (
               <span key={i} className="done-title-char" aria-hidden
                 style={{ '--i': i } as React.CSSProperties}>{ch}</span>
             ))}
           </h2>
-          <div className="done-rise-1 text-[15px] text-[#c9cdf2] d11-subtext">{d11 ? '已放進購物車，等著開飯吧' : '你的餐點已進入今日軌道'}</div>
+          <div className="done-rise-1 text-[15px] text-[#c9cdf2] bts-subtext">
+            {!bts ? '你的餐點已進入今日軌道'
+              : cd ? (cd.days === 0 ? `今天就是 ${cd.label}，吃飽出發！` : `距離高雄 ${cd.label} 還有 ${cd.days} 天（${dLabel(cd)}）`)
+              : '吃飽才有力氣應援'}
+          </div>
         </div>
 
         <div className="done-rise-2 flex flex-col items-center gap-4">
