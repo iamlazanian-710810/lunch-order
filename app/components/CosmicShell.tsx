@@ -1,6 +1,8 @@
 'use client'
 
+import { useLayoutEffect } from 'react'
 import { usePathname } from 'next/navigation'
+import { applyFestival } from '@/lib/festival'
 import { BtsBanner } from './BtsBits'
 
 // 星空外框：依目前頁面決定主題色（純視覺），導覽列與星雲光跟著換色
@@ -25,6 +27,8 @@ const isActive = (path: string, href: string) =>
 
 export default function CosmicShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? '/'
+  // 節慶主題標記可能被 hydration 重畫洗掉，畫面出來前再補設一次（見 lib/festival.ts）
+  useLayoutEffect(applyFestival, [])
 
   return (
     <div className="cosmic-sky" data-theme={themeOf(pathname)}>

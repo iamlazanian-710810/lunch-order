@@ -128,7 +128,7 @@ export default function OrderDoneOverlay({
           <div className="done-rise-1 text-[15px] text-[#c9cdf2] bts-subtext">
             {!bts ? '你的餐點已進入今日軌道'
               : cd ? (cd.days === 0 ? `今天就是 ${cd.label}，吃飽出發！` : `距離高雄 ${cd.label} 還有 ${cd.days} 天（${dLabel(cd)}）`)
-              : '吃飽才有力氣應援'}
+              : 'ARMY 辛苦了，吃飽好好休息'}
           </div>
         </div>
 

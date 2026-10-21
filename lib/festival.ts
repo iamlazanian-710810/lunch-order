@@ -1,11 +1,11 @@
 // 節慶主題：照台灣日期自動切換，期間外一律回到星際介面
-// 目前檔期：BTS WORLD TOUR 高雄場倒數（今天起到最後一場 11/22，11/23 自動換回星際）
+// 目前檔期：BTS WORLD TOUR 高雄場倒數（10/19 起到 11/23，11/24 自動換回星際）
 
 export type Festival = 'none' | 'bts'
 
 // 主題顯示期間（含頭尾兩天）
 export const BTS_START = '2026-10-19'
-export const BTS_END = '2026-11-22'
+export const BTS_END = '2026-11-23'
 
 // 三場演出日
 export const BTS_SHOWS = [
@@ -26,6 +26,20 @@ var on=d>=${ymd(BTS_START)}&&d<=${ymd(BTS_END)};
 if(q==='bts')on=true;if(q==='cosmic')on=false;
 if(on)document.documentElement.setAttribute('data-festival','bts');
 }catch(e){}})();`
+
+// 和上面 script 同一套判斷，給 React 畫完之後再補設一次用：
+// 靜態頁面裡的日期文字是建置當天的，隔天打開會 hydration 不符，React 會整頁重畫並把 <html> 上的
+// data-festival 洗掉（2026-10-21 實際發生，整站變回星際），所以 CosmicShell 會在畫面出來前再設一次。
+export const applyFestival = () => {
+  const q = new URLSearchParams(location.search).get('theme')
+  const t = new Date(Date.now() + 8 * 3600e3)
+  const d = t.getUTCFullYear() * 10000 + (t.getUTCMonth() + 1) * 100 + t.getUTCDate()
+  let on = d >= ymd(BTS_START) && d <= ymd(BTS_END)
+  if (q === 'bts') on = true
+  if (q === 'cosmic') on = false
+  if (on) document.documentElement.setAttribute('data-festival', 'bts')
+  else document.documentElement.removeAttribute('data-festival')
+}
 
 // 只能在瀏覽器端呼叫（overlay 這類送出後才出現的元件）
 export const currentFestival = (): Festival =>

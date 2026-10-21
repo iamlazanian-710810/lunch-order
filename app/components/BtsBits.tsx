@@ -48,8 +48,9 @@ export function BtsTicket({ className = '' }: { className?: string }) {
   const cd = useBtsCountdown()
   return (
     <div className={`bts-only bts-ticket ${className}`} aria-hidden>
-      <span className="bts-ticket-d">{cd ? dLabel(cd) : 'D-'}</span>
-      <span className="bts-ticket-sub">{cd ? cd.label : ''}</span>
+      {/* undefined = 還在算；null = 三場都演完了（11/23 最後一天） */}
+      <span className="bts-ticket-d">{cd ? dLabel(cd) : cd === null ? 'ARMY' : 'D-'}</span>
+      <span className="bts-ticket-sub">{cd ? cd.label : cd === null ? 'SEE YOU' : ''}</span>
     </div>
   )
 }
