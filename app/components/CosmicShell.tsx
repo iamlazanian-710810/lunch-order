@@ -4,6 +4,7 @@ import { useLayoutEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { applyFestival } from '@/lib/festival'
 import { BtsBanner } from './BtsBits'
+import { XmasBanner, XmasFooter } from './XmasBits'
 
 // 星空外框：依目前頁面決定主題色（純視覺），導覽列與星雲光跟著換色
 type Theme = 'lunch' | 'drinks' | 'celebration' | 'admin'
@@ -37,7 +38,7 @@ export default function CosmicShell({ children }: { children: React.ReactNode })
       <nav className="cosmic-nav">
         <div className="max-w-4xl mx-auto px-4 py-2.5 flex gap-x-2 gap-y-2 items-center flex-wrap">
           <span className="cosmic-brand font-bold text-base mr-2">
-            公司點餐<span className="bts-only bts-brand-tag">ARMY</span>
+            公司點餐<span className="bts-only bts-brand-tag">ARMY</span><span className="xmas-only xmas-brand-tag" lang="ko">보라해</span>
           </span>
           {LINKS.map(l => (
             <a key={l.href} href={l.href} className="cosmic-navlink text-sm"
@@ -49,7 +50,10 @@ export default function CosmicShell({ children }: { children: React.ReactNode })
       </nav>
       {/* BTS 倒數橫幅：只在 <html data-festival="bts"> 時顯示 */}
       <BtsBanner />
+      {/* 聖誕紫色主題橫幅與底部路標：只在 <html data-festival="xmas"> 時顯示 */}
+      <XmasBanner />
       <main className="max-w-4xl mx-auto px-4 py-6">{children}</main>
+      <XmasFooter />
     </div>
   )
 }

@@ -1,0 +1,230 @@
+/* =========================================================
+   聖誕紫色主題「BENTO TIME, SANTA」（2026-11-23 ~ 12/25，見 lib/festival.ts）
+   <html data-festival="xmas"> 時整站換成「扁平紫色色塊＋路標箭頭＋應援棒」的亮色風格。
+   結構沿用星際介面，只覆寫顏色 token 與少數裝飾；淺色底所以灰階要轉回正常方向。
+   在 app/layout.tsx 排在 globals.css 之後載入。
+   ========================================================= */
+html:not([data-festival="xmas"]) .xmas-only { display: none !important; }
+html[data-festival="xmas"] .cosmic-only { display: none !important; }
+
+/* ---------- Tokens（蓋過每頁的 data-theme，聖誕期間全站同一套色） ---------- */
+html[data-festival="xmas"],
+html[data-festival="xmas"] [data-theme] {
+  --space-bg: #f1ebfb;
+  --panel: #ffffff;
+  --panel-deep: #ffffff;
+  --line: rgba(109, 63, 192, 0.2);
+  --line-strong: rgba(109, 63, 192, 0.45);
+  --text: #2a1650;
+  --text-strong: #1d0f3d;
+  --text-muted: #5b4d75;
+  --text-dim: #5f5180;
+  --text-faint: #7f739b;
+  --on-accent: #ffffff;
+  --accent: #6d3fc0;
+  --accent-2: #6d3fc0;
+  --accent-rgb: 109, 63, 192;
+}
+html[data-festival="xmas"] .cosmic-sky {
+  color-scheme: light;
+  --color-gray-50: #f7f4fd;
+  --color-gray-100: #efe9fb;
+  --color-gray-200: #e2d8f6;
+  --color-gray-300: #c3b4e3;
+  --color-gray-400: var(--text-faint);
+  --color-gray-500: var(--text-dim);
+  --color-gray-600: var(--text-muted);
+  --color-gray-700: #3a2768;
+  --color-gray-800: #1d0f3d;
+  --color-red-300: #e8576f;
+  --color-red-400: #d63356;
+  --color-red-500: #b4123c;
+  --color-red-600: #960f32;
+  --color-green-600: #0f8a4a;
+  --color-blue-500: #2c5fb0;
+  background-image: none;
+}
+html[data-festival="xmas"] .nebula { display: none; }
+html[data-festival="xmas"] .cosmic-sky option { background: #fff; color: #2a1650; }
+/* 頁面上寫死白字的標題、金額改成深紫字（圖片放大的黑底遮罩、送出動畫除外） */
+html[data-festival="xmas"] .cosmic-sky .text-white:not(.fixed *):not(.done-overlay *) { color: #1d0f3d; }
+/* 午餐首頁的原標題由字塊取代，只留給螢幕閱讀器 */
+html[data-festival="xmas"] .xmas-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+html[data-festival="xmas"] .cosmic-num { font-family: var(--font-body), "Noto Sans TC", sans-serif; }
+[lang="ko"] { font-family: var(--font-kr), var(--font-body), sans-serif; }
+
+/* 路標箭頭外型 */
+html[data-festival="xmas"] .cosmic-navlink,
+html[data-festival="xmas"] .cosmic-tab,
+html[data-festival="xmas"] .cosmic-btn-primary {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+}
+
+/* ---------- 導覽列與橫幅 ---------- */
+html[data-festival="xmas"] .cosmic-nav { background: #ffffff; border-bottom: 2px solid #6d3fc0; backdrop-filter: none; }
+html[data-festival="xmas"] .cosmic-brand {
+  display: inline-flex; align-items: center; background: #6d3fc0; color: #fff; padding: 6px 0 6px 10px;
+  font-family: var(--font-body), "Noto Sans TC", sans-serif; font-weight: 900; letter-spacing: 0;
+}
+.xmas-brand-tag {
+  display: inline-block; margin-left: 10px; padding: 6px 9px; background: #b9a3ea; color: #2a1650;
+  font-size: 12px; font-weight: 900; line-height: 1.2;
+}
+html[data-festival="xmas"] .cosmic-navlink {
+  border-radius: 0; padding: 0 24px 0 12px; background: #ede4ff; color: #5b2fb8; font-weight: 800;
+}
+html[data-festival="xmas"] .cosmic-navlink:hover { background: #dccdf8; color: #3b1a85; }
+html[data-festival="xmas"] .cosmic-navlink[aria-current="page"] { background: #5b2fb8; color: #fff; box-shadow: none; }
+.xmas-banner { background: #6d3fc0; color: #fff; }
+.xmas-banner-title { font-weight: 900; font-size: 15px; letter-spacing: 1.5px; }
+.xmas-banner-d { display: inline-block; background: #fff; color: #5b2fb8; padding: 0 8px; font-weight: 900; }
+
+/* ---------- 卡片、標題、分頁、按鈕、欄位 ---------- */
+html[data-festival="xmas"] .glass-card { border-radius: 0; background: #fff; border: 2px solid #6d3fc0; box-shadow: none; }
+html[data-festival="xmas"] .glass-card--accent { border-top-width: 8px; }
+html[data-festival="xmas"] h1.cosmic-title {
+  align-self: flex-start; width: fit-content; padding: 4px 14px 6px; background: #6d3fc0; color: #fff; letter-spacing: 0;
+}
+html[data-festival="xmas"] .cosmic-eyebrow { font-family: var(--font-body), "Noto Sans TC", sans-serif; font-weight: 700; color: #6d3fc0; }
+html[data-festival="xmas"] .cosmic-tab {
+  border-radius: 0; border: none; padding: 0 26px 0 14px; background: #ede4ff; color: #5b2fb8; font-weight: 800;
+}
+html[data-festival="xmas"] .cosmic-tab:hover { background: #dccdf8; color: #3b1a85; }
+html[data-festival="xmas"] .cosmic-tab--on,
+html[data-festival="xmas"] .cosmic-tab--on:hover { background: #5b2fb8; color: #fff; box-shadow: none; }
+html[data-festival="xmas"] .cosmic-btn-primary {
+  border-radius: 0; background: #6d3fc0; color: #fff; box-shadow: none; padding: 0 34px 0 20px; letter-spacing: 1px;
+}
+html[data-festival="xmas"] .cosmic-btn-primary:hover:not(:disabled) { filter: none; background: #5b2fb8; }
+html[data-festival="xmas"] .cosmic-btn-ghost { border-radius: 0; background: #fff; border: 2px solid #6d3fc0; color: #5b2fb8; font-weight: 700; }
+html[data-festival="xmas"] .cosmic-btn-ghost:hover { background: #f1ebfb; }
+html[data-festival="xmas"] .cosmic-btn-ok { border-radius: 0; border-color: rgba(15, 138, 74, 0.5); background: rgba(15, 138, 74, 0.08); color: #0f7a43; }
+html[data-festival="xmas"] .cosmic-field { border-radius: 0; background: #fff; border: 2px solid #b9a3ea; }
+html[data-festival="xmas"] .cosmic-field:focus { border-color: #6d3fc0; box-shadow: 0 0 0 3px rgba(109, 63, 192, 0.25); }
+html[data-festival="xmas"] .cosmic-file::file-selector-button { border-radius: 0; background: #fff; border: 2px solid #6d3fc0; color: #5b2fb8; }
+html[data-festival="xmas"] .cosmic-del { color: #b4123c; }
+html[data-festival="xmas"] .cosmic-ok { color: #0f8a4a; }
+html[data-festival="xmas"] .cosmic-err { color: #b4123c; }
+html[data-festival="xmas"] .cosmic-memo { color: #2c5fb0; }
+html[data-festival="xmas"] .cosmic-link { color: #5b2fb8; }
+html[data-festival="xmas"] .cosmic-accent { color: #5b2fb8; }
+html[data-festival="xmas"] .cat-lunch { color: #b45309; }
+html[data-festival="xmas"] .cat-drinks { color: #0e7490; }
+html[data-festival="xmas"] .cat-celebration { color: #be185d; }
+html[data-festival="xmas"] .cosmic-soft { border-radius: 0; border: 2px solid #d9cbf5; background: #f6f2fd; }
+html[data-festival="xmas"] .cosmic-inset { border-radius: 0; background: #f6f2fd; }
+html[data-festival="xmas"] .cosmic-chip { border-radius: 0; }
+html[data-festival="xmas"] .cosmic-chip--on { background: #6d3fc0; color: #fff; }
+html[data-festival="xmas"] .cosmic-chip--wait { border-color: rgba(194, 120, 3, 0.5); background: rgba(245, 184, 107, 0.2); color: #8a5300; }
+html[data-festival="xmas"] .cosmic-avatar { border-radius: 0; border: none; color: #fff; background: #6d3fc0; }
+html[data-festival="xmas"] .cosmic-table tbody tr { border-color: rgba(109, 63, 192, 0.14); }
+html[data-festival="xmas"] .cosmic-table-head { background: #ede4ff; }
+
+/* ---------- 午餐首頁大標：BENTO / TIME, / SANTA ---------- */
+.xmas-hero { display: flex; flex-direction: column; align-items: flex-start; margin-top: 4px; }
+.xmas-words { display: flex; flex-direction: column; align-items: flex-start; }
+.xmas-word {
+  display: inline-block; color: #fff; font-weight: 900; line-height: 1; letter-spacing: -0.5px;
+  font-size: clamp(38px, 8vw, 56px); padding: 0.1em 0.3em 0.18em;
+}
+.xmas-word--1 { background: #5b2fb8; }
+.xmas-word--2 { background: #8b63d6; margin-left: 0.6em; }
+.xmas-word--3 { background: #6d3fc0; margin-left: 0.2em; }
+.xmas-cap { font-size: 1.58em; margin-right: 0.03em; }
+.xmas-sub { margin: 12px 0 0; font-size: 18px; font-weight: 900; color: #5b2fb8; }
+.xmas-bar {
+  margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; background: #2a1650; color: #fff;
+  padding: 8px 14px; font-weight: 900; letter-spacing: 1.5px; font-size: 14px; flex-wrap: wrap;
+}
+.xmas-bar > span, .xmas-banner-title [lang="ko"] { white-space: nowrap; }
+.xmas-art { width: min(380px, 100%); height: auto; }
+
+/* 應援棒（亮著的樣子；送出動畫從暗的狀態亮起來） */
+.ls { overflow: visible; }
+.ls-halo { fill: #c9b6f2; opacity: 0.55; transform-box: fill-box; transform-origin: center; }
+.ls-globe { fill: #ffffff; }
+.ls-inner { fill: #ede4ff; }
+.ls-heart { fill: #8b63d6; }
+.xmas-mark { width: calc(56px * 1.7); height: 64px; display: flex; align-items: center; justify-content: center; }
+.xmas-mark .ls { height: 70px; width: auto; transform: rotate(12deg); }
+
+/* ---------- 頁面最底下的路標 ---------- */
+.xmas-footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px;
+  margin-top: 24px; padding: 22px 16px 28px; background: #d9cbf5;
+}
+/* 和 main 同層：壓低一層，送出動畫（在 main 裡）才不會被路標蓋住 */
+.cosmic-sky > .xmas-footer { z-index: 0; }
+.xmas-sign { display: inline-flex; background: #6d3fc0; min-height: 44px; }
+.xmas-sign > span {
+  display: flex; align-items: center; gap: 5px; margin: 2px; background: #fff; color: #5b2fb8;
+  font-weight: 900; letter-spacing: 3px; font-size: 15px;
+}
+.xmas-sign--l, .xmas-sign--l > span { clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); }
+.xmas-sign--l > span { padding: 0 20px 0 30px; }
+.xmas-sign--r, .xmas-sign--r > span { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
+.xmas-sign--r > span { padding: 0 30px 0 18px; }
+
+/* ---------- 送出動畫：應援棒亮起來 ----------
+   0.15s / 0.3s / 0.45s 兩側小應援棒由外往內一對對亮起 → 0.75s 中間大應援棒亮起＋光暈擴散＋光圈＋愛心噴出
+   → 亮起後輕輕左右搖 → 1.45s 標題逐字出現（沿用 done-title-char）→ 1.5s / 1.7s 摘要浮現。 */
+html[data-festival="xmas"] .done-overlay.xmas-done { background: rgba(24, 10, 52, 0.95); }
+html[data-festival="xmas"] .xmas-done .cosmic-eyebrow { color: #c9b6f2; }
+.xmas-done .cosmic-title { color: #fff; }
+.xmas-done .done-title-char { color: #fff; }
+html[data-festival="xmas"] .xmas-done .cosmic-soft { background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(201, 182, 242, 0.55); }
+.xmas-done-stage { width: 320px; height: 220px; }
+.xmas-done-glow {
+  position: absolute; left: 50%; top: 52px; width: 520px; height: 520px; margin: -260px 0 0 -260px;
+  border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.45) 0%, rgba(124, 58, 237, 0.18) 40%, transparent 68%);
+  animation: xmas-glow-up 1s ease-out 0.75s both;
+}
+.xmas-stick {
+  position: absolute; left: calc(50% + var(--x)); top: var(--y);
+  transform: translateX(-50%) rotate(var(--r)); transform-origin: 50% 100%;
+  animation: xmas-sway 1.4s ease-in-out calc(var(--d) + 0.5s) infinite alternate;
+}
+.xmas-stick--side { width: 44px; }
+.xmas-stick--main { width: 92px; }
+.xmas-stick .ls { display: block; width: 100%; height: auto; animation: xmas-ls-glow 0.5s ease-out var(--d) both; }
+.xmas-stick .ls-globe { animation: xmas-globe 0.45s ease-out var(--d) both; }
+.xmas-stick .ls-inner { animation: xmas-inner 0.45s ease-out var(--d) both; }
+.xmas-stick .ls-heart { animation: xmas-heartfill 0.45s ease-out var(--d) both; }
+.xmas-stick .ls-halo { animation: xmas-halo 0.6s ease-out var(--d) both; }
+.xmas-done-ring {
+  position: absolute; left: 50%; top: 12px; width: 80px; height: 80px; margin-left: -40px;
+  border-radius: 50%; border: 3px solid #e9ddff; opacity: 0; animation: cosmic-shock 0.9s ease-out 0.8s both;
+}
+.xmas-done-heart {
+  position: absolute; left: 50%; top: 52px; margin: -9px 0 0 -9px; opacity: 0;
+  animation: xmas-heart-burst 0.9s ease-out var(--d) both;
+}
+@keyframes xmas-globe { from { fill: #3b2a5e; } to { fill: #ffffff; } }
+@keyframes xmas-inner { from { fill: #2f2150; } to { fill: #ede4ff; } }
+@keyframes xmas-heartfill { from { fill: #4a3a6e; } to { fill: #8b63d6; } }
+@keyframes xmas-halo {
+  0% { opacity: 0; transform: scale(0.5); } 60% { opacity: 0.95; transform: scale(1.3); }
+  100% { opacity: 0.6; transform: scale(1); } }
+@keyframes xmas-ls-glow {
+  from { filter: drop-shadow(0 0 0 rgba(192, 132, 252, 0)); }
+  to { filter: drop-shadow(0 0 10px rgba(192, 132, 252, 0.95)); } }
+@keyframes xmas-sway {
+  from { transform: translateX(-50%) rotate(calc(var(--r) - 5deg)); }
+  to { transform: translateX(-50%) rotate(calc(var(--r) + 5deg)); } }
+@keyframes xmas-glow-up {
+  0% { opacity: 0; transform: scale(0.5); } 40% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0.8; transform: scale(1); } }
+@keyframes xmas-heart-burst {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.3); } 20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-done-glow, .xmas-stick, .xmas-stick .ls, .xmas-stick .ls-globe, .xmas-stick .ls-inner,
+  .xmas-stick .ls-heart, .xmas-stick .ls-halo, .xmas-done-ring { animation: none; }
+  .xmas-done-glow { opacity: 0.8; }
+  .xmas-stick .ls { filter: drop-shadow(0 0 10px rgba(192, 132, 252, 0.95)); }
+  .xmas-done-heart { display: none; }
+}

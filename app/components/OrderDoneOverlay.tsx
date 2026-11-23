@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react'
 import Planet from './Planet'
-import { btsCountdown, currentFestival } from '@/lib/festival'
+import { btsCountdown, currentFestival, xmasCountdown } from '@/lib/festival'
 import { BtsCircles, dLabel } from './BtsBits'
+import { XmasDoneStage, xmasDoneSubtext } from './XmasBits'
 
 // 八顆星屑飛散的終點（px）
 const SPARKS: [number, number][] = [[90, -40], [70, 60], [-80, 50], [-95, -30], [10, -100], [-20, 95], [110, 15], [-60, -85]]
@@ -72,8 +73,11 @@ export default function OrderDoneOverlay({
 }) {
   const [shownPrice, setShownPrice] = useState(() => (prefersReducedMotion() ? price : 0))
   // overlay 只在送出成功後才出現（不會在伺服器端產生），可以直接讀 <html data-festival> 和今天日期
-  const [bts] = useState(() => currentFestival() === 'bts')
+  const [festival] = useState(() => currentFestival())
+  const bts = festival === 'bts'
+  const xmas = festival === 'xmas'
   const [cd] = useState(() => (bts ? btsCountdown() : null))
+  const [xmasDays] = useState(() => (xmas ? xmasCountdown() : null))
 
   useEffect(() => {
     if (prefersReducedMotion()) return
@@ -89,9 +93,9 @@ export default function OrderDoneOverlay({
   }, [price])
 
   return (
-    <div className="done-overlay px-4" role="dialog" aria-modal="true" aria-labelledby="order-done-title">
+    <div className={`done-overlay px-4 ${xmas ? 'xmas-done' : ''}`} role="dialog" aria-modal="true" aria-labelledby="order-done-title">
       <div className="flex flex-col items-center gap-5 text-center">
-        {bts ? <BtsStage /> : (
+        {bts ? <BtsStage /> : xmas ? <XmasDoneStage /> : (
         <div className="done-stage">
           <div className="done-nebula" />
           <div className="done-warp">
@@ -118,7 +122,7 @@ export default function OrderDoneOverlay({
         )}
 
         <div className="flex flex-col items-center gap-2">
-          <div className="done-rise-1 cosmic-eyebrow" style={{ color: 'var(--accent)' }}>{bts ? 'BORAHAE · ORDER IN' : 'ORDER LOCKED IN'}</div>
+          <div className="done-rise-1 cosmic-eyebrow" style={{ color: 'var(--accent)' }}>{xmas ? 'BORAHAE · BENTO TIME, SANTA' : bts ? 'BORAHAE · ORDER IN' : 'ORDER LOCKED IN'}</div>
           <h2 id="order-done-title" className="cosmic-title text-[28px] m-0" aria-label={TITLE}>
             {[...TITLE].map((ch, i) => (
               <span key={i} className="done-title-char" aria-hidden
@@ -126,7 +130,8 @@ export default function OrderDoneOverlay({
             ))}
           </h2>
           <div className="done-rise-1 text-[15px] text-[#c9cdf2] bts-subtext">
-            {!bts ? '你的餐點已進入今日軌道'
+            {xmas ? xmasDoneSubtext(xmasDays)
+              : !bts ? '你的餐點已進入今日軌道'
               : cd ? (cd.days === 0 ? `今天就是 ${cd.label}，吃飽出發！` : `距離高雄 ${cd.label} 還有 ${cd.days} 天（${dLabel(cd)}）`)
               : 'ARMY 辛苦了，吃飽好好休息'}
           </div>

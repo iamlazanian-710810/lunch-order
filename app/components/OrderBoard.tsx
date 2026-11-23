@@ -5,6 +5,7 @@ import { supabase, type Employee, type DailyCategory } from '@/lib/supabase'
 import { todayStr, tomorrowStr, dateLabel, type DayKey } from '@/lib/date'
 import Planet from './Planet'
 import OrderDoneOverlay from './OrderDoneOverlay'
+import { XmasHero } from './XmasBits'
 
 type OrderRow = { item_name: string; price: string; note: string }
 type PeerOrder = { employee_name: string; items: { id: string; name: string; price: number; note: string }[]; total: number }
@@ -168,14 +169,16 @@ export default function OrderBoard({
   return (
     <div className="space-y-5" data-theme={category}>
       <div className="glass-card glass-card--accent p-5">
-        <div className="flex items-start justify-between mb-4 gap-2">
+        <div className="flex flex-wrap items-start justify-between mb-4 gap-2">
           <div className="flex flex-col gap-1.5">
             <span className="cosmic-eyebrow">ORDER DECK · <span className="cosmic-num">{dateLabel(date)}</span></span>
-            <h1 className="cosmic-title text-2xl sm:text-3xl">{title}</h1>
+            {/* 聖誕期間午餐首頁改由 BENTO / TIME, / SANTA 字塊當大標，原標題留給螢幕閱讀器 */}
+            <h1 className={`cosmic-title text-2xl sm:text-3xl ${category === 'lunch' ? 'xmas-sr' : ''}`}>{title}</h1>
             {/* BTS 倒數期間午餐首頁的標語（ARMY 來點餐囉） */}
             {category === 'lunch' && <p className="bts-only bts-slogan">ARMY, LET&apos;S ORDER!</p>}
+            {category === 'lunch' && <XmasHero />}
           </div>
-          <Planet className="shrink-0" />
+          <Planet className="shrink-0" hero={category === 'lunch'} />
         </div>
         {/* 今日 / 明日 切換 */}
         <div className="flex gap-2">
