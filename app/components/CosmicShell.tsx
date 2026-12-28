@@ -3,6 +3,7 @@
 import { useLayoutEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { applyFestival } from '@/lib/festival'
+import { NewYearBanner } from './NewYearBanner'
 import { BtsBanner } from './BtsBits'
 import { XmasBanner, XmasFooter } from './XmasBits'
 
@@ -52,7 +53,10 @@ export default function CosmicShell({ children }: { children: React.ReactNode })
       <BtsBanner />
       {/* 聖誕紫色主題橫幅與底部路標：只在 <html data-festival="xmas"> 時顯示 */}
       <XmasBanner />
-      <main className="max-w-4xl mx-auto px-4 py-6">{children}</main>
+      <main className="max-w-4xl mx-auto px-4 py-6">
+        <NewYearBanner />
+        {children}
+      </main>
       <XmasFooter />
     </div>
   )
