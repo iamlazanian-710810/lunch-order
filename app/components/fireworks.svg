@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230">
+<defs>
+<g id="ray" fill="none" stroke="currentColor" stroke-linecap="round">
+<path d="M0-17Q-2-44 0-55M5-67L6-72" stroke-width="2.6"/>
+<path d="M5-27L12-50M14-56L16-61" stroke-width="1.5"/>
+<circle cx="1" cy="-61" r="1.5" fill="currentColor"/>
+</g>
+<g id="burst">
+<use href="#ray" transform="rotate(0) scale(1)"/>
+<use href="#ray" transform="rotate(22.5) scale(0.82)"/>
+<use href="#ray" transform="rotate(45) scale(0.96)"/>
+<use href="#ray" transform="rotate(67.5) scale(0.76)"/>
+<use href="#ray" transform="rotate(90) scale(1)"/>
+<use href="#ray" transform="rotate(112.5) scale(0.82)"/>
+<use href="#ray" transform="rotate(135) scale(0.96)"/>
+<use href="#ray" transform="rotate(157.5) scale(0.76)"/>
+<use href="#ray" transform="rotate(180) scale(1)"/>
+<use href="#ray" transform="rotate(202.5) scale(0.82)"/>
+<use href="#ray" transform="rotate(225) scale(0.96)"/>
+<use href="#ray" transform="rotate(247.5) scale(0.76)"/>
+<use href="#ray" transform="rotate(270) scale(1)"/>
+<use href="#ray" transform="rotate(292.5) scale(0.82)"/>
+<use href="#ray" transform="rotate(315) scale(0.96)"/>
+<use href="#ray" transform="rotate(337.5) scale(0.76)"/>
+</g>
+<path id="star" fill="#ffdf83" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12"/>
+</defs>
+<use href="#burst" transform="translate(76 83)" color="#ffc864"/>
+<use href="#burst" transform="translate(146 169) scale(.64)" color="#ff8879"/>
+<use href="#star" x="76" y="83"/><use href="#star" x="146" y="169"/>
+<use href="#star" x="167" y="44"/><use href="#star" x="36" y="182"/><use href="#star" x="192" y="112"/>
+<path fill="none" stroke="#ffcf6a" stroke-width="2" d="M14 230Q18 152 65 101M98 230Q103 203 132 183"/>
+<path fill="none" stroke="#eb7061" stroke-width="4" d="M159 13l-5 11M28 153l-7 6M178 85l6-9M66 200l5 9"/>
+<path d="M0 12l76-11M0 20l58-10M0 32l34-12M0 45l21-15" stroke="#57977b" stroke-width="4"/>
+</svg>

@@ -1,0 +1,59 @@
+html[data-new-year] {
+.cosmic-sky[data-theme]{
+ --panel:#fffdf6;--panel-deep:#fff9eb;--text:#58331f;--text-strong:#442318;--text-muted:#73442a;--text-dim:#835534;--text-faint:#865d41;--line:#efd6a5;--line-strong:#daac63;--accent:#a4361d;--accent-2:#e59414;--accent-rgb:174,76,21;--on-accent:white;--color-gray-700:#69412b;--color-gray-100:#fff4db;--color-gray-200:#ecd5ad;--color-red-500:#b42e1d;--color-green-600:#346137;
+ color:var(--text);background:radial-gradient(#f3dfb3 1px,transparent 1.5px) 0 0/20px 20px,#fff5dc
+}
+.nebula,.cosmic-sky:before,.cosmic-sky:after,.cosmic-sky .planet:not(.done-stage .planet){display:none}
+.cosmic-sky .cosmic-nav,.cosmic-sky option,.cosmic-sky .glass-card{background:#fffdf6;box-shadow:0 4px 14px #97551110}
+.cosmic-sky .cosmic-field{background:#fffaf0;color:#502813}
+.cosmic-sky .text-white,.cosmic-sky .cosmic-chip--wait,.cosmic-sky .cosmic-table [class*=cat-]{color:#733d21}
+.cosmic-sky .cosmic-btn-primary,.cosmic-sky .cosmic-tab--on,.cosmic-sky .cosmic-navlink[aria-current=page]{background:#b53620;color:white;box-shadow:none}
+
+  .cosmic-navlink:not([aria-current]) {color:#67412b}
+  .cosmic-brand {color:#205541}
+  .done-overlay .text-white {color:white}
+}
+.ny-banner {
+  position:relative; isolation:isolate; overflow:hidden; text-align:center;
+  color:#fff0c9; padding:20px 0 16px; margin-bottom:22px;
+  border-radius:23px; border:1px solid #e3bc70;
+  background:radial-gradient(ellipse at 50% 105%,#275c58,#11333d 58%,#0e2335);
+  box-shadow:inset 0 0 0 4px #102e39,inset 0 0 0 5px #a9884e;
+}
+.ny-banner::before,.ny-banner::after {
+  content:""; position:absolute; inset:0 auto 0 0; width:28%; z-index:-1;
+  background:url('./fireworks.svg') center/contain no-repeat;
+}
+.ny-banner::after {left:auto; right:0; transform:scaleX(-1)}
+.ny-banner em {display:block; color:#ffe3b3; font:italic bold clamp(14px,2.4vw,18px)/1 Georgia,serif}
+.ny-banner i {display:block; font-size:clamp(22px,6vw,52px); color:#fff3cd; margin:4px 0; line-height:1.08}
+.ny-year {font:bold clamp(32px,6vw,52px)/1 Georgia,serif; color:#ffd16a; letter-spacing:.08em}
+.ny-banner b {display:block; margin-top:8px; font-size:13px; letter-spacing:1px}
+.ny-banner span {display:inline-flex; align-items:baseline; gap:4px; margin:3px 6px; font-size:12px}
+.ny-banner strong {font:bold clamp(22px,4vw,34px) Georgia,serif; color:#ffe09b; font-variant-numeric:tabular-nums}
+.ny-banner small {font-size:12px; color:#d4e4dd}
+@media(max-width:620px){
+  .ny-banner::before,.ny-banner::after {width:22%; background-position:center 62%}
+  .ny-banner span {margin:5px 3px}
+}
+
+/* 淺色底的可讀性補強：下面這些元件原本是給深色星空用的淺色字，跨年期間改成深色字 */
+html[data-new-year] {
+/* 各頁內層的 data-theme 會把 --accent 改回淺色，這裡一起蓋掉 */
+[data-theme]{--accent:#a4361d;--accent-2:#e59414;--accent-rgb:174,76,21;--on-accent:white}
+.cosmic-sky[data-theme]{--color-blue-500:#1f5a94;--color-red-300:#b42e1d;--color-red-400:#b42e1d}
+.cosmic-sky .cosmic-tab:not(.cosmic-tab--on){color:#67412b;background:#fffaf0}
+.cosmic-sky .cosmic-tab:not(.cosmic-tab--on):hover{color:#442318;background:#fff1d3}
+.cosmic-sky .cosmic-memo{color:#1f5a94}
+.cosmic-sky .cosmic-del,.cosmic-sky .cosmic-err{color:#b42e1d}
+.cosmic-sky .cosmic-ok{color:#2b6a3f}
+.cosmic-sky .cosmic-btn-ok{color:#205541;background:#e3f1e6;border-color:#7fae90}
+.cosmic-sky .cosmic-btn-ok:hover{background:#d3e8d8}
+.cosmic-sky .cat-lunch{color:#944a08}
+.cosmic-sky .cat-drinks{color:#0b6470}
+.cosmic-sky .cat-celebration{color:#a3206b}
+/* 放大菜單圖是黑底，維持白字 */
+.cosmic-sky .fixed .text-white{color:white}
+/* 點餐完成畫面是深色底，變數還原成星際介面的淺色字 */
+.cosmic-sky .done-overlay{--text:#eef0ff;--text-strong:#fff;--text-muted:#b7bceb;--line-strong:#b4bcff66;--accent:#f5b86b;--accent-2:#f08fb8;--accent-rgb:245,184,107}
+}
